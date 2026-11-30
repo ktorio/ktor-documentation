@@ -10,6 +10,7 @@
 <p>
     <b>Code examples</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging">client-logging</a>,
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-body-filter">client-logging-body-filter</a>
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit">client-logging-kermit</a>
 </p>
 </tldr>
@@ -115,8 +116,7 @@ placeholder is `***`. In the example below, the `Authorization` header value is 
 : Specifies a [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/)
 that decides how request and response bodies appear in the log when body logging is enabled. You can use it, for
 example, to truncate large bodies or hide sensitive data. The filter is applied only when `format` is set to
-`LoggingFormat.OkHttp`. In that case, the default `BinaryLogBodyFilter` logs text content and skips binary and encoded
-bodies.
+`LoggingFormat.OkHttp`. For more details, see [](#body_filter).
 
 The example below shows a sample configuration:
 
@@ -129,7 +129,7 @@ The example below shows a sample configuration:
 >
 {style="tip"}
 
-## Choose a logger {id="choose_logger"}
+### Choose a logger {id="choose_logger"}
 
 Ktor provides the following built-in loggers:
 
@@ -164,5 +164,51 @@ log HTTP calls. Because both Ktor and Kermit define a `Logger` type, the Kermit 
 
 > For the full example,
 > see [client-logging-kermit](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit).
+>
+{style="tip"}
+
+### Filter logged bodies {id="body_filter"}
+
+When body logging is enabled, you can control which request and response bodies are logged and how they appear in
+the log by providing a custom `bodyFilter`. This is useful, for example, to skip binary content, truncate large
+payloads, or redact sensitive data.
+
+> The `bodyFilter` property takes effect only when `format` is set to
+> `LoggingFormat.OkHttp`. With the default `LoggingFormat.Default` format, the filter is ignored and bodies are
+> logged as text without filtering, including binary content.
+>
+{style="note"}
+
+To create a filter, implement one of the following interfaces:
+
+* [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/), to
+  handle request and response bodies separately in the `filterRequest()` and `filterResponse()` functions. Both
+  functions also receive the request URL.
+* [`CommonLogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-common-log-body-filter/),
+  to apply the same logic to both requests and responses. This is a functional interface, so you can create it with
+  a lambda that receives the content length, content type, headers, and the body as a `ByteReadChannel`.
+
+The filter returns a [`BodyFilterResult`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-body-filter-result/)
+that defines what is written to the log:
+
+`BodyFilterResult.BufferContent`
+: Logs the content of the provided buffer, decoded with the specified charset. To log a modified version of
+the body, such as a truncated or redacted one, pass a buffer with the modified content.
+
+`BodyFilterResult.Skip`
+: Omits the body from the log. The optional reason and byte size are included in the log line, for example,
+`<-- END HTTP (68ms, unsupported body omitted)`.
+
+`BodyFilterResult.Empty`
+: Logs the body as empty, for example, `<-- END HTTP (68ms, 0-byte body)`.
+
+The example below logs only bodies with the `text/*` content type and omits all other bodies:
+
+```kotlin
+```
+{src="snippets/client-logging-body-filter/src/main/kotlin/com/example/Application.kt" include-lines="15-25"}
+
+> For the full example,
+> see [client-logging-body-filter](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-body-filter).
 >
 {style="tip"}
