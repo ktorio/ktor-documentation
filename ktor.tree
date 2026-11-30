@@ -13,7 +13,7 @@
 
     <!--    ================================  Ktor Server section  ================================  -->
 
-    <toc-element toc-title="Ktor Server"/>
+    <toc-element toc-title="Ktor Server" wip="false"/>
     <toc-element toc-title="Get started with Ktor Server">
         <toc-element topic="server-create-a-new-project.topic"
                      accepts-web-file-names="getting-started.html, intellij-idea.html"/>
@@ -316,7 +316,7 @@
 
     <!--    ================================  Ktor Client section  ================================  -->
 
-    <toc-element toc-title="Ktor Client"/>
+    <toc-element toc-title="Ktor Client" wip="false"/>
 
     <toc-element toc-title="Get started with Ktor Client">
         <toc-element accepts-web-file-names="getting-started-ktor-client.html"
@@ -389,18 +389,18 @@
 
     <!--    ================================  Full-stack section  ================================  -->
 
-    <toc-element toc-title="Full-stack development"/>
+    <toc-element toc-title="Full-stack development" wip="false"/>
     <toc-element topic="full-stack-development-with-kotlin-multiplatform.topic"/>
     <toc-element topic="tutorial-first-steps-with-kotlin-rpc.md"/>
 
     <!--    ================================  Shared section  ================================  -->
 
-    <toc-element toc-title="Shared"/>
+    <toc-element toc-title="Shared" wip="false"/>
     <toc-element topic="io-interoperability.md" toc-title="I/O interoperability"/>
 
     <!--    ================================  Releases and upgrades section  ================================  -->
 
-    <toc-element toc-title="Releases and upgrades"/>
+    <toc-element toc-title="Releases and upgrades" wip="false"/>
     <toc-element topic="releases.md"/>
     <toc-element toc-title="Earlier versions">
         <toc-element topic="whats-new-350.md" toc-title="Ktor 3.5.0"/>
@@ -421,7 +421,7 @@
 
     <!--    ================================  Reference and resources section  ================================  -->
 
-    <toc-element toc-title="Reference and resources"/>
+    <toc-element toc-title="Reference and resources" wip="false"/>
     <toc-element toc-title="API reference" href="https://api.ktor.io/"/>
     <toc-element topic="FAQ.topic"
                  accepts-web-file-names="zfaq.html"/>
