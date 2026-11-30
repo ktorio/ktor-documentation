@@ -92,16 +92,16 @@ which includes the following properties and functions:
 
 `level`
 : Specifies how much information is logged. Defaults to `LogLevel.HEADERS`. The available levels are:
-  - `LogLevel.NONE`: disables logging.
-  - `LogLevel.INFO`: logs the request method and URL, and the response status.
-  - `LogLevel.HEADERS`: logs `INFO` data and request and response headers.
-  - `LogLevel.BODY`: logs `INFO` data and request and response bodies.
-  - `LogLevel.ALL`: logs everything above.
+  *  `LogLevel.NONE` disables logging.
+  * `LogLevel.INFO` logs the request method and URL, and the response status.
+  * `LogLevel.HEADERS` logs `INFO` data and request and response headers.
+  * `LogLevel.BODY` logs `INFO` data and request and response bodies.
+  * `LogLevel.ALL` logs everything above.
 
 `format`
 : Specifies the output format. `LoggingFormat.Default` uses the Ktor format, and `LoggingFormat.OkHttp` uses
 the format of the [OkHttp logging interceptor](https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor), which might be
-more familiar if you are migrating from OkHttp.
+more familiar if you are migrating from OkHttp. The OkHttp format is required for `bodyFilter` to take effect.
 
 `filter()`
 : Logs only requests that match the specified predicate. In the example
@@ -114,8 +114,9 @@ placeholder is `***`. In the example below, the `Authorization` header value is 
 `bodyFilter`
 : Specifies a [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/)
 that decides how request and response bodies appear in the log when body logging is enabled. You can use it, for
-example, to truncate large bodies or hide sensitive data. The default `BinaryLogBodyFilter` logs text content and
-skips binary and encoded bodies.
+example, to truncate large bodies or hide sensitive data. The filter is applied only when `format` is set to
+`LoggingFormat.OkHttp`. In that case, the default `BinaryLogBodyFilter` logs text content and skips binary and encoded
+bodies.
 
 The example below shows a sample configuration:
 
