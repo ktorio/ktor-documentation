@@ -212,6 +212,62 @@
         </tabs>
     </snippet>
 
+    <snippet id="add_kotlin_serialization_plugin">
+        <tabs group="languages">
+            <tab title="Gradle (Kotlin)" group-key="kotlin">
+                <code-block lang="Kotlin">
+                    plugins {
+                        kotlin("jvm") version "%kotlin_version%" // or kotlin("multiplatform") or any other kotlin plugin
+                        kotlin("plugin.serialization") version "%kotlin_version%"
+                    }
+                </code-block>
+            </tab>
+            <tab title="Gradle (Groovy)" group-key="groovy">
+                <code-block lang="Groovy">
+                    plugins {
+                        id 'org.jetbrains.kotlin.jvm' version '%kotlin_version%'
+                        id 'org.jetbrains.kotlin.plugin.serialization' version '%kotlin_version%'
+                    }
+                </code-block>
+            </tab>
+            <tab title="Maven" group-key="maven">
+                <code-block lang="XML">
+        <![CDATA[
+                    <build>
+                        <plugins>
+                            <plugin>
+                                <groupId>org.jetbrains.kotlin</groupId>
+                                <artifactId>kotlin-maven-plugin</artifactId>
+                                <version>%kotlin_version%</version>
+                                <executions>
+                                    <execution>
+                                        <id>compile</id>
+                                        <phase>compile</phase>
+                                        <goals>
+                                            <goal>compile</goal>
+                                        </goals>
+                                    </execution>
+                                </executions>
+                                <configuration>
+                                    <compilerPlugins>
+                                        <plugin>kotlinx-serialization</plugin>
+                                    </compilerPlugins>
+                                </configuration>
+                                <dependencies>
+                                    <dependency>
+                                        <groupId>org.jetbrains.kotlin</groupId>
+                                        <artifactId>kotlin-maven-serialization</artifactId>
+                                        <version>%kotlin_version%</version>
+                                    </dependency>
+                                </dependencies>
+                            </plugin>
+                        </plugins>
+                    </build>
+                    ]]>
+        </code-block>
+            </tab>
+        </tabs>
+    </snippet>
 
     <snippet id="add_artifact_testing">
         <tabs group="languages">
