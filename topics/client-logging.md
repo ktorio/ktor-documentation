@@ -7,8 +7,11 @@
 <p>
 <b>Required dependencies</b>: <code>io.ktor:ktor-client-logging</code>
 </p>
-<var name="example_name" value="client-logging"/>
-<include from="lib.topic" element-id="download_example"/>
+<p>
+    <b>Code examples</b>:
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging">client-logging</a>,
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit">client-logging-kermit</a>
+</p>
 </tldr>
 
 Logging is a way to keep track of what your program is doing and diagnose problems by recording important events,
@@ -16,29 +19,41 @@ errors, or informational messages.
 
 Ktor provides the capability to log HTTP calls using
 the [Logging](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging)
-plugin.
-This plugin provides different logger types for different platforms.
+plugin. The plugin writes its output to a [logger](#choose_logger), which you can choose depending on your target
+platform or replace with your own implementation.
 
 > On the server, Ktor provides the [Logging](server-logging.md) plugin for application logging and
 > the [CallLogging](server-call-logging.md) plugin for logging client requests.
 
-## JVM
+## Add dependencies {id="add_dependencies"}
+
+To use the `Logging` plugin, include the following artifact in your build script:
+
+  <var name="artifact_name" value="ktor-client-logging"/>
+  <var name="ktor_version_catalog_name" value="ktorLibs.client.logging"/>
+  <include from="lib.topic" element-id="add_ktor_artifact"/>
+  <include from="lib.topic" element-id="add_ktor_client_artifact_tip"/>
+
+Depending on your target platform and the [logger](#choose_logger) you use, you might also need a logging
+implementation, as described below.
+
+### JVM {id="jvm"}
 
 <snippet id="jvm-logging">
   <p>
     On <a href="client-engines.md" anchor="jvm">JVM</a>, Ktor uses the Simple Logging Facade for Java
-    (<a href="http://www.slf4j.org/">SLF4J</a>) as an
-    abstraction layer for logging. SLF4J decouples the logging API from the underlying logging implementation, 
+    (<a href="https://www.slf4j.org/">SLF4J</a>) as an
+    abstraction layer for logging. SLF4J decouples the logging API from the underlying logging implementation,
     allowing you to integrate the logging framework that best suits your application's requirements.
-    Common choices include <a href="https://logback.qos.ch/">Logback</a> or 
-    <a href="https://logging.apache.org/log4j">Log4j</a>. If no framework is provided, SLF4J will default to a 
+    Common choices include <a href="https://logback.qos.ch/">Logback</a> or
+    <a href="https://logging.apache.org/log4j">Log4j</a>. If no framework is provided, SLF4J will default to a
     no-operation (NOP) implementation, which essentially disables
     logging.
   </p>
 
   <p>
-    To enable logging, include an artifact with the required SLF4J implementation, such
-    as <a href="https://logback.qos.ch/">Logback</a>:
+    If you use the default logger, include an artifact with an SLF4J implementation, such
+    as <a href="https://logback.qos.ch/">Logback</a>, to see the log output:
   </p>
   <var name="group_id" value="ch.qos.logback"/>
   <var name="artifact_name" value="logback-classic"/>
@@ -46,45 +61,10 @@ This plugin provides different logger types for different platforms.
   <include from="lib.topic" element-id="add_artifact"/>
 </snippet>
 
-### Android
+### Android, Native, JavaScript, and Wasm {id="other_platforms"}
 
-<p>
-    On Android, we recommend to use the SLF4J Android library:
-</p>
- <var name="group_id" value="org.slf4j"/>
-  <var name="artifact_name" value="slf4j-android"/>
-  <var name="version" value="slf4j_version"/>
-<tabs group="languages">
-    <tab title="Gradle (Kotlin)" group-key="kotlin">
-        <code-block lang="Kotlin">
-            implementation("%group_id%:%artifact_name%:$%version%")
-        </code-block>
-    </tab>
-    <tab title="Gradle (Groovy)" group-key="groovy">
-        <code-block lang="Groovy">
-            implementation "%group_id%:%artifact_name%:$%version%"
-        </code-block>
-    </tab>
-</tabs>
-
-## Native
-
-For [Native targets](client-engines.md#native), the `Logging` plugin provides a logger that prints everything
-to the standard output stream (`STDOUT`).
-
-## Multiplatform
-
-In [multiplatform projects](client-create-multiplatform-application.md), you can specify
-a [custom logger](#custom_logger), such as [Napier](https://github.com/AAkira/Napier).
-
-## Add dependencies {id="add_dependencies"}
-
-To add the `Logging` plugin, include the following artifact to your build script:
-
-  <var name="artifact_name" value="ktor-client-logging"/>
-  <var name="ktor_version_catalog_name" value="ktorLibs.client.logging"/>
-  <include from="lib.topic" element-id="add_ktor_artifact"/>
-  <include from="lib.topic" element-id="add_ktor_client_artifact_tip"/>
+No additional dependencies are required. On Android, use the [`Logger.ANDROID`](#choose_logger) logger to write
+messages to Logcat. On Native, JavaScript, and Wasm targets, the default logger prints messages to the standard output.
 
 ## Install Logging {id="install_plugin"}
 
@@ -104,42 +84,84 @@ val client = HttpClient(CIO) {
 ## Configure Logging {id="configure_plugin"}
 
 The `Logging` plugin configuration is provided by
-the [Logging.Config](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging-config)
-class. The example below shows a sample configuration:
+the [`LoggingConfig`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging-config) class,
+which includes the following properties and functions:
 
 `logger`
-: Specifies a Logger instance. `Logger.DEFAULT` uses an SLF4J logging framework. For Native targets, set this
-property to `Logger.SIMPLE`.
+: Specifies the [`Logger`](#choose_logger) instance that receives log messages. Defaults to `Logger.DEFAULT`.
 
 `level`
-: Specifies the logging level. `LogLevel.HEADERS` will log only request/response headers.
+: Specifies how much information is logged. Defaults to `LogLevel.HEADERS`. The available levels are:
+  - `LogLevel.NONE`: disables logging.
+  - `LogLevel.INFO`: logs the request method and URL, and the response status.
+  - `LogLevel.HEADERS`: logs `INFO` data and request and response headers.
+  - `LogLevel.BODY`: logs `INFO` data and request and response bodies.
+  - `LogLevel.ALL`: logs everything above.
+
+`format`
+: Specifies the output format. `LoggingFormat.Default` uses the Ktor format, and `LoggingFormat.OkHttp` uses
+the format of the [OkHttp logging interceptor](https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor), which might be
+more familiar if you are migrating from OkHttp.
 
 `filter()`
-: Allows you to filter log messages for requests matching the specified predicate. In the example
+: Logs only requests that match the specified predicate. In the example
 below, only requests made to `ktor.io` get into the log.
 
 `sanitizeHeader()`
-: Allows you to sanitize sensitive headers to avoid their values appearing in the logs. In
-the example below, the `Authorization` header value will be replaced with '***' when logged.
+: Replaces the values of sensitive headers with a placeholder to avoid exposing them in the logs. The default
+placeholder is `***`. In the example below, the `Authorization` header value is sanitized.
+
+`bodyFilter`
+: Specifies a [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/)
+that decides how request and response bodies appear in the log when body logging is enabled. You can use it, for
+example, to truncate large bodies or hide sensitive data. The default `BinaryLogBodyFilter` logs text content and
+skips binary and encoded bodies.
+
+The example below shows a sample configuration:
 
 ```kotlin
 ```
-
 {src="snippets/client-logging/src/main/kotlin/com/example/Application.kt"}
 
-For the full example,
-see [client-logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging).
+> For the full example,
+> see [client-logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging).
+>
+{style="tip"}
 
-### Provide a custom logger {id="custom_logger"}
+## Choose a logger {id="choose_logger"}
 
-To use a custom logger in your client application, you need to create a `Logger` instance and override the `log`
-function.
-The example below shows how to use the [Napier](https://github.com/AAkira/Napier) library to log HTTP calls:
+Ktor provides the following built-in loggers:
+
+| Logger           | Description                                                                                                                                                                                  |
+|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Logger.DEFAULT` | The default logger. On JVM, it delegates to [SLF4J](#jvm) and logs messages at the `INFO` level. On other platforms, it behaves like `Logger.SIMPLE`.                                         |
+| `Logger.SIMPLE`  | Prints messages to the standard output using `println()`.                                                                                                                                    |
+| `Logger.ANDROID` | Available on JVM. On Android, it writes messages to Logcat if no SLF4J implementation is found, and to SLF4J otherwise. It also splits messages that exceed Android's maximum log entry length. |
+| `Logger.EMPTY`   | Discards all messages. This is useful in tests.                                                                                                                                              |
+
+For example, to log HTTP calls to Logcat on Android, set the `logger` property as follows:
+
+```kotlin
+install(Logging) {
+    logger = Logger.ANDROID
+}
+```
+
+### Use a custom logger {id="custom_logger"}
+
+To route Ktor's log messages to another logging library, create a `Logger` instance and override the `log()`
+function. This is useful in [multiplatform projects](client-create-multiplatform-application.md), where you can use a
+single multiplatform logging library across all targets.
+
+The example below shows how to use the [Kermit](https://github.com/touchlab/Kermit) multiplatform logging library to
+log HTTP calls. Because both Ktor and Kermit define a `Logger` type, the Kermit logger is imported with an alias:
 
 ```kotlin
 ```
 
-{src="snippets/client-logging-napier/src/main/kotlin/com/example/Application.kt" include-symbol="main"}
+{src="snippets/client-logging-kermit/src/main/kotlin/com/example/Application.kt" include-lines="3,10-27"}
 
-For the full example,
-see [client-logging-napier](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-napier).
+> For the full example,
+> see [client-logging-kermit](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit).
+>
+{style="tip"}

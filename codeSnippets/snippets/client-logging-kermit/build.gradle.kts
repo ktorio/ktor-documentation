@@ -16,5 +16,5 @@ dependencies {
     implementation(ktorLibs.client.core)
     implementation(ktorLibs.client.cio)
     implementation(ktorLibs.client.logging)
-    implementation(libs.napier)
+    implementation(libs.kermit)
 }

@@ -21,7 +21,7 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-html = "0.12.0"
 log4j = "2.19.0"
 logback = "1.6.3"
-napier = "2.7.1"
+kermit = "2.2.0"
 postgres = "42.7.10"
 proguard-gradle = "7.5.0"
 prometheus = "1.12.4"
@@ -57,7 +57,7 @@ log4j-slf4j2-impl = { module = "org.apache.logging.log4j:log4j-slf4j2-impl", ver
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 metrics-jmx = { module = "io.dropwizard.metrics:metrics-jmx", version.ref = "dropwizard" }
 micrometer-registry-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "prometheus" }
-napier = { module = "io.github.aakira:napier", version.ref = "napier" }
+kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 netty-tcnative-boringssl-static = { module = "io.netty:netty-tcnative-boringssl-static", version.ref = "tcnative" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 proguard-gradle = { module = "com.guardsquare:proguard-gradle", version.ref = "proguard-gradle" }
