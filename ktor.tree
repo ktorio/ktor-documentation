@@ -7,13 +7,10 @@
                   start-page="welcome.topic">
 
     <toc-element accepts-web-file-names-ref="kotlin_docs" topic="welcome.topic" toc-title="Home"/>
-    <toc-element toc-title="What's new">
-        <toc-element topic="whats-new-360.md" toc-title="3.6.0"/>
-        <toc-element topic="whats-new-350.md" toc-title="3.5.0"/>
-        <toc-element topic="whats-new-340.md" toc-title="3.4.0"/>
-        <toc-element topic="whats-new-330.md" toc-title="3.3.0"/>
-        <toc-element topic="whats-new-320.md" toc-title="3.2.0"/>
-    </toc-element>
+
+    <!-- Latest release only. On each release, move the previous version to "Earlier versions". -->
+    <toc-element topic="whats-new-360.md" toc-title="What's new"/>
+
     <!--    ================================  Ktor Server section  ================================  -->
 
     <toc-element toc-title="Ktor Server"/>
@@ -126,6 +123,7 @@
                      accepts-web-file-names="templates.html,working-with-views.html,templating.html">
             <toc-element topic="server-html-dsl.md"
                          accepts-web-file-names="html-dsl.html"/>
+            <toc-element topic="htmx-integration.md"/>
             <toc-element topic="server-css-dsl.md"
                          accepts-web-file-names="css-dsl.html"/>
             <toc-element topic="server-freemarker.md"
@@ -323,6 +321,8 @@
     <toc-element toc-title="Get started with Ktor Client">
         <toc-element accepts-web-file-names="getting-started-ktor-client.html"
                      topic="client-create-new-application.topic"/>
+        <toc-element accepts-web-file-names="getting-started-ktor-client-multiplatform-mobile.html"
+                     topic="client-create-multiplatform-application.md"/>
     </toc-element>
 
     <toc-element toc-title="Setting up a client">
@@ -387,29 +387,27 @@
     <toc-element accepts-web-file-names="http-client-testing.html" toc-title="Testing" topic="client-testing.md"/>
     <toc-element toc-title="Custom plugins" topic="client-custom-plugins.md"/>
 
-    <!--    ================================  Multiplatform section  ================================  -->
+    <!--    ================================  Full-stack section  ================================  -->
 
-    <toc-element toc-title="Multiplatform"/>
+    <toc-element toc-title="Full-stack development"/>
     <toc-element topic="full-stack-development-with-kotlin-multiplatform.topic"/>
-    <toc-element accepts-web-file-names="getting-started-ktor-client-multiplatform-mobile.html"
-                 topic="client-create-multiplatform-application.md"/>
+    <toc-element topic="tutorial-first-steps-with-kotlin-rpc.md"/>
 
     <!--    ================================  Shared section  ================================  -->
 
     <toc-element toc-title="Shared"/>
-    <toc-element topic="io-interoperability.md"/>
+    <toc-element topic="io-interoperability.md" toc-title="I/O interoperability"/>
 
-    <!--    ================================  Integrations section  ================================  -->
+    <!--    ================================  Releases and upgrades section  ================================  -->
 
-    <toc-element toc-title="Integrations"/>
-    <toc-element topic="htmx-integration.md"/>
-    <toc-element topic="tutorial-first-steps-with-kotlin-rpc.md"/>
-
-
-    <!--    ================================  Reference and resources section  ================================  -->
-
-    <toc-element toc-title="Reference and resources"/>
+    <toc-element toc-title="Releases and upgrades"/>
     <toc-element topic="releases.md"/>
+    <toc-element toc-title="Earlier versions">
+        <toc-element topic="whats-new-350.md" toc-title="Ktor 3.5.0"/>
+        <toc-element topic="whats-new-340.md" toc-title="Ktor 3.4.0"/>
+        <toc-element topic="whats-new-330.md" toc-title="Ktor 3.3.0"/>
+        <toc-element topic="whats-new-320.md" toc-title="Ktor 3.2.0"/>
+    </toc-element>
     <toc-element toc-title="Migration guides">
         <toc-element topic="migrating-3.md"/>
         <toc-element topic="migration-to-22x.md"
@@ -417,13 +415,17 @@
         <toc-element topic="migration-to-20x.md"
                      accepts-web-file-names="migrating-2.html"/>
         <toc-element topic="migration-from-express-js.topic"
+                     toc-title="Coming from Express.js"
                      accepts-web-file-names="express-js.html"/>
     </toc-element>
+
+    <!--    ================================  Reference and resources section  ================================  -->
+
+    <toc-element toc-title="Reference and resources"/>
+    <toc-element toc-title="API reference" href="https://api.ktor.io/"/>
     <toc-element topic="FAQ.topic"
                  accepts-web-file-names="zfaq.html"/>
-    <toc-element toc-title="Other Resources">
-        <toc-element toc-title="Community Resources" href="https://github.com/mjovanc/awesome-ktor"/>
-    </toc-element>
+    <toc-element toc-title="Community resources" href="https://github.com/mjovanc/awesome-ktor"/>
 
     <!--    ================================  Hidden redirects section  ================================  -->
 
