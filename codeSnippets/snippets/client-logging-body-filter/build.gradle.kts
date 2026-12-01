@@ -9,7 +9,7 @@ application {
 
 repositories {
     mavenCentral()
-    maven { url = uri("https://redirector.kotlinlang.org/maven/ktor-eap") }
+    maven(url = "https://redirector.kotlinlang.org/maven/ktor-eap")
 }
 
 dependencies {

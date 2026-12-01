@@ -206,7 +206,7 @@ The example below logs only bodies with the `text/*` content type and omits all 
 
 ```kotlin
 ```
-{src="snippets/client-logging-body-filter/src/main/kotlin/com/example/Application.kt" include-lines="15-25"}
+{src="snippets/client-logging-body-filter/src/main/kotlin/com/example/Application.kt" include-lines="13-23"}
 
 > For the full example,
 > see [client-logging-body-filter](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-body-filter).
