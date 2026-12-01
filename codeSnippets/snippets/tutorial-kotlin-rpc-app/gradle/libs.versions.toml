@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.20"
+kotlin = "2.5.0-398"
 kotlinx-rpc = "0.10.4"
 logback = "1.6.3"
 
