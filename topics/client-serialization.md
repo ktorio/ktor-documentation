@@ -1,6 +1,6 @@
 [//]: # (title: Content negotiation and serialization in Ktor Client)
 
-<show-structure for="chapter" depth="2"/>
+<show-structure for="chapter" depth="3"/>
 <primary-label ref="client-plugin"/>
 
 <var name="plugin_name" value="ContentNegotiation"/>
@@ -9,7 +9,7 @@
 
 <tldr>
 <p>
-<b>Required dependencies</b>: <code>io.ktor:%artifact_name%</code>
+<b>Required dependencies</b>: <code>io.ktor:%artifact_name%</code>, <code>kotlinx.serialization</code>
 </p>
 <var name="example_name" value="client-json-kotlinx"/>
 <include from="lib.topic" element-id="download_example"/>
@@ -37,30 +37,23 @@ plugin serves two primary purposes:
 <include from="lib.topic" element-id="add_ktor_artifact_intro"/>
 <include from="lib.topic" element-id="add_ktor_artifact"/>
 
-> Serializers for specific formats require additional artifacts.
-> 
-> For example, `kotlinx.serialization` requires the `ktor-serialization-kotlinx-json` dependency for JSON. Depending on
-> the included artifacts, Ktor chooses a default serializer automatically. If required, you can [specify the serializer](#configure_serializer)
-> explicitly and configure it.
-> 
-{style="note"}
-
-<include from="lib.topic" element-id="add_ktor_client_artifact_tip"/>
 
 ### Serialization {id="serialization_dependency"}
 
-Before using `kotlinx.serialization` converters, add the Kotlin serialization plugin as described in the
-[Setup](https://github.com/Kotlin/kotlinx.serialization#setup) section.
+Serializers for specific formats require additional artifacts. Depending on the included artifacts, Ktor chooses a default serializer automatically. If required, you can [specify the serializer](#configure_serializer) explicitly and configure it.
+
+Before using `kotlinx.serialization` converters, add the Kotlin serialization plugin:
+
+<include from="lib.topic" element-id="add_kotlin_serialization_plugin"/>
 
 #### JSON {id="add_json_dependency"}
 
-To serialize and deserialize JSON data, add a serialization library to your project. Ktor supports
-`kotlinx.serialization`, Gson, or Jackson.
+To serialize and deserialize JSON data, add the one of the following artifacts to your project:
 
 <tabs group="json-libraries">
 <tab title="kotlinx.serialization" group-key="kotlinx">
 
-Add the `ktor-serialization-kotlinx-json` artifact in your build script:
+To use `kotlinx.serialization`, add the `ktor-serialization-kotlinx-json` artifact in your build script:
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-json"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.json"/>
@@ -69,7 +62,7 @@ Add the `ktor-serialization-kotlinx-json` artifact in your build script:
 </tab>
 <tab title="Gson" group-key="gson">
 
-Add the `ktor-serialization-gson` artifact in your build script:
+To use Gson, add the `ktor-serialization-gson` artifact in your build script:
 
 <var name="artifact_name" value="ktor-serialization-gson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.gson"/>
@@ -78,7 +71,7 @@ Add the `ktor-serialization-gson` artifact in your build script:
 </tab>
 <tab title="Jackson" group-key="jackson">
 
-Add the `ktor-serialization-jackson` artifact in your build script:
+To use Jackson, add the `ktor-serialization-jackson` artifact in your build script:
 
 <var name="artifact_name" value="ktor-serialization-jackson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.jackson"/>
@@ -111,9 +104,11 @@ To serialize and deserialize ProtoBuf, add the `ktor-serialization-kotlinx-proto
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.protobuf"/>
 <include from="lib.topic" element-id="add_ktor_artifact"/>
 
+<include from="lib.topic" element-id="add_ktor_client_artifact_tip"/>
+
 ## Install `ContentNegotiation` {id="install_plugin"}
 
-To install the `ContentNegotiation` plugin, pass it to the `install` function in the [client configuration block](client-create-and-configure.md#configure-client):
+To install the `ContentNegotiation` plugin, pass it to the `install()` function in the [client configuration block](client-create-and-configure.md#configure-client):
 
 ```kotlin
 val client = HttpClient(CIO) {
