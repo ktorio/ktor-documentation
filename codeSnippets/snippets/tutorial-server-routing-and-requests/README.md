@@ -1,7 +1,7 @@
 # Task application
 
 A standalone task application project built with Ktor by following the steps in
-the [Handle requests and generate responses](https://ktor.io/docs/handle-requests-and-generate-responses.html) tutorial.
+the [Handle requests and generate responses](https://ktor.io/docs/server-requests-and-responses.html) tutorial.
 
 ## Run
 
