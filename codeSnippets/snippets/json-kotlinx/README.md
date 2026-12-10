@@ -1,5 +1,5 @@
 # JSON - kotlinx.serialization
-A sample project demonstrating how to use the `kotlinx.serialization` library to [serialize and deserialize JSON](https://ktor.io/docs/serialization.html) in Ktor.
+A sample project demonstrating how to use the `kotlinx.serialization` library to [serialize and deserialize JSON](https://ktor.io/docs/server-serialization.html) in Ktor.
 > This sample is a part of the [codeSnippets](../../README.md) Gradle project.
 
 ## Running
