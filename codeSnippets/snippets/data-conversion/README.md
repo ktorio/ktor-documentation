@@ -1,6 +1,6 @@
 # Data Conversion
 
-An example that demonstrates how to use the [data-conversion](https://ktor.io/docs/data-conversion.html) plugin.
+An example that demonstrates how to use the [data-conversion](https://ktor.io/docs/server-data-conversion.html) plugin.
 > This sample is a part of the [codeSnippets](../../README.md) Gradle project.
 
 ## Run
