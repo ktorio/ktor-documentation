@@ -1,6 +1,6 @@
 # Client SSE
 
-A sample Ktor project showing how to use [SSE](https://ktor.io/docs/client-sse.html) in a Ktor client.
+A sample Ktor project showing how to use [SSE](https://ktor.io/docs/client-server-sent-events.html) in a Ktor client.
 > This sample is a part of the [codeSnippets](../../README.md) Gradle project.
 
 ## Running
