@@ -1,7 +1,7 @@
 # A RESTful API that generates JSON
 
 A sample standalone project created in
-the [Create RESTful APIs that generate JSON](https://ktor.io/docs/create-restful-apis.html)
+the [Create RESTful APIs that generate JSON](https://ktor.io/docs/server-create-restful-apis.html)
 tutorial.
 
 ## Run
