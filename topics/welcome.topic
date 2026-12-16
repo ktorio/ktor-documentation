@@ -12,11 +12,11 @@
         </description>
 
         <spotlight>
-            <card href="server-create-a-new-project.topic" badge="server"
+            <card href="server-create-a-new-project.topic" badge="start"
                   summary="Learn how to create, run and test a server application with Ktor.">
                 Get started with Ktor Server
             </card>
-            <card href="client-create-new-application.topic" badge="cross-platform"
+            <card href="client-create-new-application.topic" badge="mixed"
                   summary="Learn how to create, run and test a client application with Ktor.">
                 Get started with Ktor Client
             </card>
@@ -56,12 +56,12 @@
                 </group>
                 <group>
                     <title>Plugins</title>
-                    <a href="server-serialization.md"/>
+                    <a href="server-serialization.md">Content negotiation and serialization</a>
                     <a href="server-templating.md"/>
-                    <a href="server-auth.md"/>
+                    <a href="server-auth.md">Authentication and authorization</a>
                     <a href="server-sessions.md"/>
-                    <a href="server-websockets.md"/>
-                    <a href="server-server-sent-events.topic"/>
+                    <a href="server-websockets.md">WebSockets</a>
+                    <a href="server-server-sent-events.topic">Server-sent events</a>
                     <a href="server-swagger-ui.md"/> / <a href="server-openapi.md"/>
                     <a href="server-custom-plugins.md"/>
                 </group>
@@ -69,7 +69,7 @@
                     <title>Run, debug and test</title>
                     <a href="server-run.md"/>
                     <a href="server-auto-reload.topic"/>
-                    <a href="server-testing.md"/>
+                    <a href="server-testing.md">Testing</a>
                 </group>
                 <group>
                     <title>Deployment</title>
@@ -77,7 +77,7 @@
                     <a href="server-war.md"/>
                     <a href="graalvm.md"/>
                     <a href="docker.md"/>
-                    <a href="google-app-engine.md"/>
+                    <a href="google-app-engine.md">Google App Engine</a>
                     <a href="heroku.md"/>
                     <a href="sevalla.md"/>
                 </group>
@@ -116,18 +116,18 @@
                 </group>
                 <group>
                     <title>Plugins</title>
-                    <a href="client-auth.md"/>
+                    <a href="client-auth.md">Authentication and authorization</a>
                     <a href="client-cookies.md"/>
                     <a href="client-content-encoding.md"/>
                     <a href="client-bom-remover.md"/>
                     <a href="client-caching.md"/>
-                    <a href="client-websockets.topic"/>
-                    <a href="client-server-sent-events.topic"/>
+                    <a href="client-websockets.topic">WebSockets</a>
+                    <a href="client-server-sent-events.topic">Server-sent events</a>
                     <a href="client-custom-plugins.md"/>
                 </group>
                 <group>
                     <title>Testing</title>
-                    <a href="client-testing.md"/>
+                    <a href="client-testing.md">Testing</a>
                 </group>
             </links>
             <cards>
