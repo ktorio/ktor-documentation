@@ -124,7 +124,7 @@ Below is an example <path>build.gradle.kts</path> file for the `server/banking` 
 
 ```kotlin
 plugins {
-    id("io.ktor.plugin") version "3.3.3"
+    id("io.ktor.plugin") version "%ktor_version%"
 }
 
 dependencies {

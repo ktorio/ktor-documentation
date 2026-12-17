@@ -16,7 +16,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     versionCatalogs {
-        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.2")
+        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.3")
     }
     repositories {
         google {
