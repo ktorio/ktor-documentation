@@ -33,6 +33,15 @@ The following table lists details of the latest Ktor releases.
 
 <table>
 <tr><td>Version</td><td>Release Date</td><td>Highlights</td></tr>
+<tr><td>3.6.3</td><td>December 17, 2026</td><td>
+<p>
+A patch release that improves header handling for HTTP/2 and HTTP/3 in Netty, routing performance, and I/O writes, and
+fixes a wide range of issues with authentication, 304 and HEAD response handling, request cancellation, WebSockets, SSE,
+and platform-specific engines.
+</p>
+<var name="version" value="3.6.3"/>
+<include from="lib.topic" element-id="release_details_link"/>
+</td></tr>
 <tr><td>3.6.2</td><td>November 25, 2026</td><td>
 <p>
 A patch release that includes multiple bug fixes across client and server, improving connection handling, WebSocket behavior, HTTP response processing, rate limiting, and engine-specific networking.
